@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الكشافات الحديثية المستدامة - كتاب المنتقى V4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1b4d3e;
+            --primary-light: #2c6e59;
+            --accent-color: #cda250;
+            --bg-color: #f7f9f6;
+            --card-bg: #ffffff;
+            --text-main: #2b2b2b;
+            --text-muted: #666666;
+            --color-sahih: #2e7d32;
+            --color-hassan: #ef6c00;
+            --color-daif: #c62828;
+            --color-muttafaq: #1565c0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.8;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 { font-family: 'Amiri', serif; font-size: 2.2rem; margin-bottom: 8px; }
+        .meta-info { margin-top: 10px; font-size: 0.95rem; color: var(--accent-color); font-weight: bold; }
+
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+
+        /* نافذة التحيين والتحكم بالاستيراد والتصدير */
+        .io-panel {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .io-title { font-size: 1.05rem; font-weight: bold; color: var(--primary-color); margin-bottom: 15px; }
+        .io-grid { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover { background-color: var(--primary-light); }
+        .btn-accent { background-color: var(--accent-color); color: #111; font-weight: bold; }
+        .btn-danger { background-color: var(--color-daif); color: white; }
+
+        .file-input-wrapper { position: relative; display: inline-block; }
+        .file-input-wrapper input[type="file"] { position: absolute; left: 0; top: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+
+        /* لوحة الإحصائيات */
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-right: 4px solid var(--primary-color);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            text-align: center;
+        }
+
+        .stat-card h3 { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px; }
+        .stat-card .num { font-size: 1.6rem; font-weight: bold; color: var(--primary-color); }
+
+        /* صندوق البحث والفلترة */
+        .search-box {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .search-wrapper { display: flex; gap: 15px; flex-wrap: wrap; }
+        .search-input { flex: 1; min-width: 300px; padding: 12px 18px; font-size: 1rem; border: 2px solid #e2e8f0; border-radius: 8px; font-family: 'Tajawal', sans-serif; outline: none; }
+        .filter-select { padding: 0 15px; border: 2px solid #e2e8f0; border-radius: 8px; background: white; font-family: 'Tajawal', sans-serif; min-width: 180px; cursor: pointer; }
+
+        .results-count { margin-bottom: 15px; font-weight: bold; color: var(--primary-color); }
+
+        /* بطاقات عرض الأحاديث */
+        .hadith-list { display: flex; flex-direction: column; gap: 15px; }
+        .hadith-card { background: var(--card-bg); border-radius: 10px; padding: 22px; box-shadow: 0 3px 8px rgba(0,0,0,0.02); border: 1px solid #e8ede9; }
+        .hadith-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px dashed #e2e8f0; padding-bottom: 8px; }
+        .hadith-number { background: #eef3f0; color: var(--primary-color); padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        .hadith-degree { padding: 3px 12px; border-radius: 5px; font-size: 0.8rem; font-weight: bold; color: white; }
+        
+        .deg-sahih { background-color: var(--color-sahih); }
+        .deg-hassan { background-color: var(--color-hassan); }
+        .deg-daif { background-color: var(--color-daif); }
+        .deg-muttafaq { background-color: var(--color-muttafaq); }
+
+        .hadith-text { font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--text-main); margin-bottom: 15px; text-align: justify; }
+        .hadith-text::before { content: "« "; color: var(--accent-color); }
+        .hadith-text::after { content: " »"; color: var(--accent-color); }
+
+        .hadith-meta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; background: #fafbfa; padding: 12px; border-radius: 6px; font-size: 0.9rem; }
+        .meta-item strong { color: var(--primary-color); }
+        
+        .no-results { text-align: center; padding: 30px; color: var(--text-muted); background: white; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>مِنَصَّةُ الكَشَّافَاتِ الحَدِيثِيَّةِ الذَّكِيَّة</h1>
+        <p>تطبيق استثمار كتاب «المنتقى من أحاديث الأحكام» للإمام مجد الدين ابن تيمية الجد (ت 652هـ)</p>
+        <div class="meta-info">ماستر الشريعة والابتكار الرقمي - التحديث المستدام وقاعدة البيانات الشاملة للملف</div>
+    </header>
+
+    <div class="container">
+        
+        <div class="io-panel">
+            <div class="io-title">⚙️ إدارة وتحيين قاعدة البيانات الحديثية المستدامة للملف</div>
+            <div class="io-grid">
+                <button class="btn" onclick="exportToJSON()">📥 تصدير كملف ذكي (JSON)</button>
+                <button class="btn" onclick="exportToCSV()">📊 تصدير لبرنامج إكسل (CSV)</button>
+                
+                <div class="file-input-wrapper">
+                    <button class="btn btn-accent">📤 استيراد ملف جديد وتحديث المنصة</button>
+                    <input type="file" id="importFile" accept=".json,.csv" onchange="importData(event)">
+                </div>
+                
+                <button class="btn btn-danger" onclick="resetDatabase()">🔄 إعادة ضبط التطبيق على الملف الأصلي</button>
+            </div>
+            <small style="color: var(--text-muted); display: block; margin-top: 10px;">* أي تعديل أو استيراد يتم حفظه تلقائياً وفورياً في ذاكرة المتصفح المتكاملة (LocalStorage).</small>
+        </div>
+        
+        <div class="stats-panel">
+            <div class="stat-card"><h3>إجمالي أحاديث الملف</h3><div class="num" id="totalCount">0</div></div>
+            <div class="stat-card" style="border-right-color: var(--color-muttafaq)"><h3>متفق عليه</h3><div class="num" id="muttafaqCount">0</div></div>
+            <div class="stat-card" style="border-right-color: var(--color-sahih)"><h3>صحيح</h3><div class="num" id="sahihCount">0</div></div>
+            <div class="stat-card" style="border-right-color: var(--color-hassan)"><h3>حسن</h3><div class="num" id="hassanCount">0</div></div>
+            <div class="stat-card" style="border-right-color: var(--color-daif)"><h3>ضعيف / موقوف</h3><div class="num" id="daifCount">0</div></div>
+        </div>
+
+        <div class="search-box">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" class="search-input" placeholder="ابحث بطرف الحديث، أوله، الراوي، المراجع والتخريج...">
+                <select id="degreeFilter" class="filter-select">
+                    <option value="all">كل الدرجات</option>
+                    <option value="متفق عليه">متفق عليه</option>
+                    <option value="صحيح">صحيح</option>
+                    <option value="حسن">حسن</option>
+                    <option value="ضعيف">ضعيف / موقوف</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="results-count" id="resultsCount">جاري تشغيل قاعدة البيانات للملف...</div>
+        <div class="hadith-list" id="hadithList"></div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/gh/Takwino/hadith-repo/hadiths_data.js"></script>
+
+    <script>
+        // عينة أمان مرجعية سريعة للمنصة في حال حدوث بطء في شبكة التوزيع الخارجية
+        const defaultHadiths = [
+            { id: 1, text: "إنا نركب البحر ونحمل معنا القليل من الماء فإن توضأنا به عطشنا أفنتوضأ بماء البحر؟", rawi: "أبو هريرة", takhrij: "أحمد (2/361، 378)، وأبو داود (83)، والترمذي (69)", degree: "صحيح" },
+            { id: 2, text: "رأيت رسول الله ﷺ وحانت صلاة العصر فالتمس الناس الوضوء فلم يجدوا", rawi: "أنس بن مالك", takhrij: "البخاري (1/54)، ومسلم (7/59)", degree: "متفق عليه" },
+            { id: 3, text: "جاء رسول الله ﷺ يعودني وأنا مريض لا أعقل فتوضأ وصب عليّ وضوءه", rawi: "جابر بن عبد الله", takhrij: "البخاري (1/60/1)، ومسلم (1/162)", degree: "متفق عليه" },
+            { id: 92, text: "اتقوا اللاعنين؟ قالوا: وما اللاعنين يا رسول الله؟ قال: الذي يتخلى في طريق الناس أو في ظلِّهم", rawi: "أبو هريرة", takhrij: "أحمد (2/372)، وأبو داود (25)، وابن ماجه (328)", degree: "صحيح" },
+            { id: 93, text: "اتقوا الملاعن الثلاث: البراز في الموارد والظل والطريق", rawi: "معاذ بن جبل", takhrij: "أحمد (5/241)، وابن ماجه (328)", degree: "حسن" },
+            { id: 135, text: "احتتن إبراهيم النبيُّ ﷺ بعد ما أتت عليه ثمانون سنة باقوم", rawi: "أبو هريرة", takhrij: "البخاري (1/55/3)، ومسلم (1/152)", degree: "متفق عليه" }
+        ];
+
+        // تهيئة قاعدة البيانات: البحث في الذاكرة المحلية المستدامة أولاً، ثم الملف الخارجي الشامل، ثم خط دفاع الأمان
+        let hadithDatabase = [];
+        
+        function initDatabase() {
+            const savedData = localStorage.getItem('muntaqa_final_db');
+            if (savedData) {
+                hadithDatabase = JSON.parse(savedData);
+            } else if (typeof loadedHadiths !== 'undefined') {
+                hadithDatabase = loadedHadiths;
+            } else {
+                hadithDatabase = defaultHadiths;
+            }
+        }
+
+        // دالة الحفظ التلقائي الفوري والمستدام داخل ذاكرة المتصفح المحلية
+        function saveToStorage() {
+            localStorage.setItem('muntaqa_final_db', JSON.
